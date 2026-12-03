@@ -89,6 +89,9 @@
   function isBd(uid) { return !!bds[uid] && bds[uid] === mdNow(); }
   function nameOf(uid) { return names[uid] || "Teman"; }
   var profs = {}, seenAt = {}, notifReady = false;
+  /* keamanan: foto/sampul teman hanya boleh data-gambar (bukan URL luar yang bisa melacak) */
+  function safeImg(v) { return (typeof v === "string" && v.length <= 130000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)) ? v : ""; }
+  function cleanProf(d) { d = d || {}; return { name: String(d.name || "").slice(0, 24), code: d.code, handle: typeof d.handle === "string" ? d.handle.slice(0, 20) : "", bio: typeof d.bio === "string" ? d.bio.slice(0, 80) : "", bd: typeof d.bd === "string" ? d.bd.slice(0, 5) : "", st: typeof d.st === "string" ? d.st.slice(0, 40) : "", ph: safeImg(d.ph), cv: safeImg(d.cv) }; }
   function av(uid) {
     var a = $("div", "mfav", (nameOf(uid) || "?").slice(0, 1).toUpperCase()); a.style.background = color(uid);
     var ph = profs[uid] && profs[uid].ph;
@@ -151,7 +154,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
   }
   async function loadName(uid) {
     if (names[uid]) return;
-    try { var p = await fs.collection("profiles").doc(uid).get(); names[uid] = p.exists ? p.data().name : "Teman"; bds[uid] = p.exists ? (p.data().bd || "") : ""; profs[uid] = p.exists ? p.data() : {}; } catch (e) { names[uid] = "Teman"; }
+    try { var p = await fs.collection("profiles").doc(uid).get(); names[uid] = p.exists ? p.data().name : "Teman"; bds[uid] = p.exists ? (p.data().bd || "") : ""; profs[uid] = p.exists ? cleanProf(p.data()) : {}; } catch (e) { names[uid] = "Teman"; }
   }
   async function pushMyProfile() {
     try {
@@ -295,7 +298,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
       }
     }
     paint();
-    try { var p = await fs.collection("profiles").doc(uid).get(); if (p.exists) { profs[uid] = p.data(); names[uid] = p.data().name || names[uid]; paint(); } } catch (e) {}
+    try { var p = await fs.collection("profiles").doc(uid).get(); if (p.exists) { profs[uid] = cleanProf(p.data()); names[uid] = p.data().name || names[uid]; paint(); } } catch (e) {}
   }
 
   /* ---------- list ---------- */
