@@ -27,7 +27,7 @@
     ".mfr .mfh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--bar,#f7f8fa);border-bottom:1px solid var(--bar-line,#dde1e7);min-height:52px}" +
     ".mfr .mfh h2{flex:1;margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
     ".mfr button{font-family:inherit;color:inherit}" +
-    ".mfr .mfb{border:0;background:none;font-size:20px;min-width:40px;min-height:40px;cursor:pointer;border-radius:10px}" +
+    ".mfr .mfb{border:0;background:none;font-size:20px;min-width:44px;min-height:44px;cursor:pointer;border-radius:10px;touch-action:manipulation;position:relative;z-index:2}.mfr .mfb.back::after{content:'';position:absolute;inset:-6px}" +
     ".mfr .mfbody{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}" +
     ".mfr .mfc{background:var(--card,#fff);border:1px solid var(--card-line,#dfe3ef);border-radius:16px;padding:12px 14px}" +
     ".mfr .mfs{margin:6px 2px 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#6b7480)}" +
@@ -55,7 +55,7 @@
     ".mfr .mfnotice{padding:8px 12px;font-size:13px;background:#fff7d6;color:#5a4500;border-bottom:1px solid #eadb9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.mfr .mfnotice.open{white-space:normal}" +
     ".mfr .mfsrch{display:flex;align-items:center;gap:4px;padding:6px 10px;background:var(--bar,#f7f8fa);border-bottom:1px solid var(--bar-line,#dde1e7)}.mfr .mfsrch input{flex:1;min-width:0;height:36px;border-radius:18px;border:0;background:var(--page,#fff);color:inherit;font-size:16px;padding:0 12px}" +
     ".mfr .mfform{display:flex;align-items:center;justify-content:center;padding:16px}.mfr .mfform .mfc{width:100%;max-width:380px;background:var(--page,#fff);border-radius:16px;padding:14px}" +
-    ".mfr .mfcmp.mfcmp{gap:10px;align-items:center}.mfr .mfcmp .ib{border:0;background:none;padding:0;width:28px;height:28px;display:grid;place-items:center;flex:none;cursor:pointer}.mfr .mfcmp .ib svg,.mfr .mfh.top svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mfr .mfh.top svg{stroke:var(--fg,#1d2530);width:22px;height:22px;stroke-width:2}.mfr .mfh.top .tools{display:flex;gap:14px;align-items:center}.mfr .mfh.top .menu{border:0;background:none;padding:0;min-width:0;min-height:0;width:26px;height:26px;display:grid;place-items:center}.mfr .mfcmp .send{border:0;background:var(--me,#7fdb5a);color:var(--me-fg,#10230a);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;cursor:pointer}.mfr .mfcmp .send svg{stroke:currentColor;width:20px;height:20px}.mfr .mfcmp .send[hidden],.mfr .mfcmp .ib[hidden]{display:none}" +
+    ".mfr .mfcmp.mfcmp{gap:10px;align-items:center}.mfr .mfcmp .ib{border:0;background:none;padding:0;width:28px;height:28px;display:grid;place-items:center;flex:none;cursor:pointer}.mfr .mfcmp .ib svg,.mfr .mfh.top svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mfr .mfh.top svg{stroke:var(--fg,#1d2530);width:22px;height:22px;stroke-width:2}.mfr .mfh.top .tools{display:flex;gap:14px;align-items:center}.mfr .mfh.top .menu{border:0;background:none;padding:0;min-width:0;min-height:0;width:26px;height:26px;display:grid;place-items:center}.mfr .mfh.top .menu{width:38px;height:44px}.mfr .mfh.top .menu.back{width:46px;height:46px;margin-left:-6px}.mfr .mfcmp .send{border:0;background:var(--me,#7fdb5a);color:var(--me-fg,#10230a);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;cursor:pointer}.mfr .mfcmp .send svg{stroke:currentColor;width:20px;height:20px}.mfr .mfcmp .send[hidden],.mfr .mfcmp .ib[hidden]{display:none}" +
     ".mfr .mfm.me .mfbb{background:var(--me,#7fdb5a);color:var(--me-fg,#10230a);border-radius:18px;border-top-right-radius:4px}" +
     ".mfr .mfbb.stk{background:transparent!important;font-size:56px;line-height:1.1;padding:0}" +
     ".mfr .mft{font-size:10px;color:var(--stamp,#33425a);text-align:right;flex:none}" +
@@ -88,7 +88,13 @@
   function mdNow() { var d = new Date(); return ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function isBd(uid) { return !!bds[uid] && bds[uid] === mdNow(); }
   function nameOf(uid) { return names[uid] || "Teman"; }
-  function av(uid) { var a = $("div", "mfav", (nameOf(uid) || "?").slice(0, 1).toUpperCase()); a.style.background = color(uid); return a; }
+  var profs = {}, seenAt = {}, notifReady = false;
+  function av(uid) {
+    var a = $("div", "mfav", (nameOf(uid) || "?").slice(0, 1).toUpperCase()); a.style.background = color(uid);
+    var ph = profs[uid] && profs[uid].ph;
+    if (ph) { a.textContent = ""; var im = new Image(); im.alt = ""; im.src = ph; im.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block"; a.appendChild(im); }
+    return a;
+  }
 
 
 CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
@@ -145,11 +151,47 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
   }
   async function loadName(uid) {
     if (names[uid]) return;
-    try { var p = await fs.collection("profiles").doc(uid).get(); names[uid] = p.exists ? p.data().name : "Teman"; bds[uid] = p.exists ? (p.data().bd || "") : ""; } catch (e) { names[uid] = "Teman"; }
+    try { var p = await fs.collection("profiles").doc(uid).get(); names[uid] = p.exists ? p.data().name : "Teman"; bds[uid] = p.exists ? (p.data().bd || "") : ""; profs[uid] = p.exists ? p.data() : {}; } catch (e) { names[uid] = "Teman"; }
   }
+  async function pushMyProfile() {
+    try {
+      if (!started || !window.mmMe) return; var m = window.mmMe(), sig = (m.photo || "").length + ":" + (m.cover || "").length + ":" + m.status + ":" + (m.photo || "").slice(-24) + (m.cover || "").slice(-24);
+      var k = "mm-prof-sig-" + me; if (localStorage.getItem(k) === sig) return;
+      await fs.collection("profiles").doc(me).update({ ph: (m.photo && m.photo.length <= 60000) ? m.photo : "", cv: (m.cover && m.cover.length <= 120000) ? m.cover : "", st: String(m.status || "").slice(0, 40) });
+      localStorage.setItem(k, sig); profs[me] = profs[me] || {}; profs[me].ph = m.photo;
+    } catch (e) {}
+  }
+  document.addEventListener("mm-me-changed", pushMyProfile);
+  function notify(title, body, tag) {
+    try { if (window.MMX) MMX.msgSound(); } catch (e) {}
+    try { if (navigator.vibrate && (!window.MMX || MMX.settings.vib)) navigator.vibrate(120); } catch (e) {}
+    var shown = false;
+    try {
+      if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
+        var o = { body: body, tag: tag, icon: "icon-192.png" };
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.showNotification(title, o); else new Notification(title, o); }).catch(function () {});
+        else new Notification(title, o);
+        shown = true;
+      }
+    } catch (e) {}
+    if (!shown) toast("💬 " + title + ": " + body);
+  }
+  function checkIncoming(list, isG) {
+    try { list.forEach(function (f) {
+      var at = ms(f.lastAt), prev = seenAt[f.id]; seenAt[f.id] = at;
+      if (!notifReady || prev === undefined || at <= prev) return;
+      if (!f.lastFrom || f.lastFrom === me || String(f.lastFrom).indexOf("ai:") === 0 && false) return;
+      if (chat && chat.id === f.id && view === "chat" && !document.hidden) { try { if (window.MMX) MMX.msgSound(true); } catch (e) {} return; }
+      try { if (window.mmPref && window.mmPref.get((isG ? "rg:" : "r:") + f.id).mute) return; } catch (e) {}
+      var who = isG ? (f.name || "Grup") : nameOf(other(f));
+      notify(who, f.lastText || "Pesan baru", f.id);
+    }); } catch (e) { try { console.warn("notif", e); } catch (x) {} }
+  }
+  setTimeout(function () { notifReady = true; }, 4000);
   function listen() {
     unsubs.push(fs.collection("friends").where("members", "array-contains", me).onSnapshot(function (s) {
       friends = []; s.forEach(function (d) { var x = d.data(); x.id = d.id; friends.push(x); });
+      checkIncoming(friends, false);
       Promise.all(friends.map(function (f) { return loadName(other(f)); })).then(refresh);
       refresh();
     }, function () {}));
@@ -217,6 +259,45 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
   function closeAll() { stopCam(); stopRec(true); if (chatUn) { chatUn(); chatUn = null; } chat = null; view = "none"; if (root) { root.remove(); root = null; } syncEntry(); }
   function refresh() { syncEntry(); try { document.dispatchEvent(new Event("mm-friends-changed")); } catch (e) {} if (view === "list" && !(addTab === "qr" && (cam || scanBusy))) renderList(); else if (view === "chat" && chat) renderChatHead(); }
 
+
+  /* ---------- profil teman (foto kotak + sampul) ---------- */
+  var PCSS = ".mfpv{position:fixed;inset:0;z-index:9500;display:flex;justify-content:center;background:rgba(0,0,0,.5)}.mfpv .pp{position:relative;width:100%;max-width:440px;height:100%;overflow-y:auto;background:#2a2342 center/cover no-repeat;color:#fff;font-family:var(--font,system-ui,sans-serif);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 18px 34px;box-sizing:border-box}" +
+    ".mfpv .pp::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 60%,rgba(0,0,0,.25));pointer-events:none}.mfpv .pp>*{position:relative}" +
+    ".mfpv .pbk{position:absolute;top:10px;left:8px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:26px;cursor:pointer;touch-action:manipulation;z-index:2}" +
+    ".mfpv .pph{width:168px;height:168px;border-radius:22px;object-fit:cover;box-shadow:0 0 0 3px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700;overflow:hidden}" +
+    ".mfpv .pn{font-size:24px;font-weight:800;margin-top:14px;text-align:center}.mfpv .ps{font-size:14px;opacity:.9;margin-top:4px;text-align:center}.mfpv .pm{font-size:13px;opacity:.8;margin-top:6px;text-align:center}" +
+    ".mfpv .pa{display:flex;gap:22px;margin-top:22px}.mfpv .pa button{border:0;background:none;color:#fff;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;touch-action:manipulation}.mfpv .pa i{font-style:normal;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:24px}";
+  async function openProfile(uid) {
+    if (!started || !uid) return;
+    if (!document.getElementById("mfPcss")) { var st = document.createElement("style"); st.id = "mfPcss"; st.textContent = PCSS; document.head.appendChild(st); }
+    var old = document.getElementById("mfProf"); if (old) old.remove();
+    var ov = $("div", "mfpv"); ov.id = "mfProf"; var pp = $("div", "pp"); ov.appendChild(pp);
+    var bk = $("button", "pbk", "‹"); bk.type = "button"; bk.id = "mfProfBack"; bk.setAttribute("aria-label", "Kembali"); bk.onclick = function () { ov.remove(); }; pp.appendChild(bk);
+    ov.addEventListener("click", function (e) { if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+    function paint() {
+      var d = profs[uid] || {}, box = pp; Array.prototype.slice.call(pp.children).forEach(function (c) { if (c !== bk) c.remove(); });
+      pp.style.backgroundImage = d.cv ? "url(" + d.cv + ")" : "";
+      var ph; if (d.ph) { ph = new Image(); ph.alt = ""; ph.src = d.ph; ph.className = "pph"; } else { ph = $("div", "pph", (nameOf(uid) || "?").slice(0, 1).toUpperCase()); ph.style.background = color(uid); }
+      pp.appendChild(ph); pp.appendChild($("div", "pn", nameOf(uid)));
+      if (d.st) pp.appendChild($("div", "ps", d.st));
+      if (d.handle) pp.appendChild($("div", "pm", "@" + d.handle));
+      if (d.bio) pp.appendChild($("div", "pm", d.bio));
+      if (d.bd) { var m = /^(\d\d)-(\d\d)$/.exec(d.bd); if (m) pp.appendChild($("div", "pm", "🎂 " + parseInt(m[2], 10) + "/" + parseInt(m[1], 10))); }
+      var f = friends.filter(function (x) { return other(x) === uid; })[0];
+      if (uid !== me && f) {
+        var ac = $("div", "pa");
+        [["💬", "Chat", ""], ["📞", "Telepon", "audio"], ["📹", "Video", "video"]].forEach(function (a) {
+          var b = $("button"); b.type = "button"; b.dataset.act = a[1]; b.innerHTML = "<i>" + a[0] + "</i>" + a[1];
+          b.onclick = function () { ov.remove(); openChat(f.id, false, true); if (a[2]) setTimeout(function () { startCall(a[2]); }, 400); };
+          ac.appendChild(b);
+        }); pp.appendChild(ac);
+      }
+    }
+    paint();
+    try { var p = await fs.collection("profiles").doc(uid).get(); if (p.exists) { profs[uid] = p.data(); names[uid] = p.data().name || names[uid]; paint(); } } catch (e) {}
+  }
+
   /* ---------- list ---------- */
   function openList(prefill) { stopCam(); addNote = null; view = "list"; if (chatUn) { chatUn(); chatUn = null; } chat = null; renderList(prefill); }
   var addDraft = "", addNote = null, addTab = "id", cam = null, scanNote = null, scanBusy = false;
@@ -278,12 +359,14 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     try {
       var cfg = window.MM_FIREBASE || {};
       var perm = await Notification.requestPermission(); if (perm !== "granted") { toast("Izin notifikasi ditolak."); return; }
+      if (!cfg.vapidKey) { toast("Notifikasi lokal aktif. Push saat aplikasi tertutup butuh vapidKey."); return; }
       if (!(ctx.fb.messaging)) await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
       var reg = await navigator.serviceWorker.ready;
       var tok = await ctx.fb.messaging().getToken({ vapidKey: cfg.vapidKey, serviceWorkerRegistration: reg });
       if (!tok) throw new Error("Token kosong");
       await fs.collection("fcmTokens").doc(me).set({ tokens: FV.arrayUnion(tok), at: Date.now() }, { merge: true });
       toast("Notifikasi aktif."); if (view === "list") renderList();
+      return true;
     } catch (e) { toast("Notifikasi gagal diaktifkan."); }
   }
   function stopCam() { if (cam) { try { cam.stop(); } catch (e) {} cam = null; } }
@@ -344,7 +427,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     body.appendChild($("div", "mfs", "Teman (" + friends.length + ")"));
     if (!friends.length) { var e0 = $("div", "mfsub", "Belum ada teman. Bagikan kodemu atau masukkan kode temanmu."); e0.style.padding = "4px 2px"; body.appendChild(e0); }
     friends.slice().sort(function (a, b) { return ms(b.lastAt) - ms(a.lastAt); }).forEach(function (f) {
-      var o = other(f), r = $("button", "mfrow mffr"); r.type = "button"; r.dataset.pair = f.id; r.appendChild(av(o));
+      var o = other(f), r = $("button", "mfrow mffr"); r.type = "button"; r.dataset.pair = f.id; var ava = av(o); ava.addEventListener("click", function (e) { e.stopPropagation(); openProfile(o); }); r.appendChild(ava);
       var m = $("div", "mfmid"); m.appendChild($("div", "mfn", nameOf(o)));
       m.appendChild($("div", "mfsub", f.blocked ? "Diblokir" : (f.lastText ? (f.lastFrom === me ? "Kamu: " : "") + f.lastText : "Belum ada pesan"))); r.appendChild(m);
       if (unread(f)) r.appendChild($("span", "mfdot"));
@@ -365,7 +448,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     stopRec(true);
     chat = { id: pid, g: !!isG, ext: !!ext, f: f, o: isG ? null : other(f), msgs: [], stk: false }; view = "chat"; renderChatShell();
     var q = cdoc(pid, isG).collection("msgs").orderBy("at").limitToLast(150);
-    chatUn = q.onSnapshot(function (s) { chat.msgs = []; s.forEach(function (d) { var x = d.data(); x.id = d.id; chat.msgs.push(x); }); renderMsgs(); markRead(); }, function () { toast("Tidak bisa memuat pesan."); });
+    chatUn = q.onSnapshot(function (s) { chat.msgs = []; s.forEach(function (d) { var x = d.data({ serverTimestamps: "estimate" }); x.id = d.id; x.pend = !!(d.metadata && d.metadata.hasPendingWrites); chat.msgs.push(x); }); renderMsgs(); markRead(); }, function () { toast("Tidak bisa memuat pesan."); });
   }
   function markRead() { if (!chat) return; var f0 = curFriend(); if (f0 && f0.lastFrom !== me && ms(f0.lastAt) <= ((f0.read || {})[me] || 0)) return; if (f0 && !f0.lastFrom) return; try { cdoc(chat.id, chat.g).update("read." + me, Date.now()).catch(function () {}); } catch (e) {} }
   function curFriend() { return chat ? ((chat.g ? groups : friends).filter(function (x) { return x.id === chat.id; })[0] || null) : null; }
@@ -399,7 +482,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     var h = p.querySelector(".mfh"); h.classList.add("top");
     var bk = h.querySelector(".mfb"); bk.className = "mfb menu back"; bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SVG.back + '</svg>'; bk.id = "mfBack";
     var t = h.querySelector("#mfTitle"); var who = $("div", "who mfwhoh"); who.style.cssText = "flex-direction:row;align-items:center;gap:10px;flex:1;min-width:0";
-    var f0 = curFriend() || chat.f, a0 = chat.g ? $("div", "mfav", "👥") : av(chat.o); a0.style.width = "38px"; a0.style.height = "38px"; if (chat.g) a0.style.background = "#8a6be8"; a0.id = "mfHeadAv";
+    var f0 = curFriend() || chat.f, a0 = chat.g ? $("div", "mfav", "👥") : av(chat.o); a0.style.width = "38px"; a0.style.height = "38px"; if (chat.g) a0.style.background = "#8a6be8"; a0.id = "mfHeadAv"; if (!chat.g) { a0.style.cursor = "pointer"; a0.addEventListener("click", function () { openProfile(chat.o); }); }
     var wt = $("div", "wtxt"); wt.style.cssText = "display:flex;flex-direction:column;min-width:0;gap:1px";
     t.className = "name"; t.style.cssText = "margin:0;font-size:17px;font-weight:700;line-height:1.2"; var sub = $("div", "status"); sub.id = "mfHeadSub"; sub.textContent = chat.g ? ((f0.members || []).length + " anggota") : "Teman M&M's";
     wt.appendChild(t); wt.appendChild(sub); who.appendChild(a0); who.appendChild(wt);
@@ -415,8 +498,9 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     if (chat.rec) { renderRecBar(cz); return; }
     if (chat.stk) {
       var pk = $("div", "mfpk"); pk.id = "mfPack"; var pt = $("div", "mfpt"), gs = $("div", "mfstk"); pt.setAttribute("role", "tablist");
-      function fill() { gs.textContent = ""; PACKS[chat.pk || 0].l.forEach(function (e) { var b = $("button", null, e); b.type = "button"; b.onclick = function () { chat.stk = false; send(e, "sticker"); renderCompose(); }; gs.appendChild(b); }); pt.querySelectorAll("button").forEach(function (x, n) { x.setAttribute("aria-selected", n === (chat.pk || 0) ? "true" : "false"); }); }
+      function fill() { gs.textContent = ""; if ((chat.pk || 0) === PACKS.length && window.MMX) MMX.mineGrid(gs, function (d) { chat.stk = false; send(d, "sticker"); renderCompose(); }); else PACKS[chat.pk || 0].l.forEach(function (e) { var b = $("button", null, window.MMX && MMX.isSticker(e) ? "" : e); if (window.MMX && MMX.isSticker(e)) { b.innerHTML = MMX.stickerSvg(e, 56); b.style.cssText = "padding:1px;line-height:0"; } b.type = "button"; b.onclick = function () { chat.stk = false; send(e, "sticker"); renderCompose(); }; gs.appendChild(b); }); pt.querySelectorAll("button").forEach(function (x, n) { x.setAttribute("aria-selected", n === (chat.pk || 0) ? "true" : "false"); }); }
       PACKS.forEach(function (pc, n) { var b = $("button", null, pc.i); b.type = "button"; b.setAttribute("role", "tab"); b.onclick = function () { chat.pk = n; fill(); }; pt.appendChild(b); });
+      if (window.MMX && MMX.mineGrid) { var mb = $("button", null, "✏️"); mb.type = "button"; mb.id = "mfPackMine"; mb.setAttribute("role", "tab"); mb.setAttribute("aria-label", "Stiker buatanku"); mb.onclick = function () { chat.pk = PACKS.length; fill(); }; pt.appendChild(mb); }
       pk.appendChild(pt); pk.appendChild(gs); fill(); cz.appendChild(pk);
     }
     if (chat.reply) { var rb = $("div", "mfrep"); rb.id = "mfReplyBar"; rb.appendChild($("span", null, "↩ " + chat.reply.n + ": " + chat.reply.t)); var rx = $("button", "mfb", "✕"); rx.type = "button"; rx.onclick = function () { chat.reply = null; renderCompose(); }; rb.appendChild(rx); cz.appendChild(rb); }
@@ -432,7 +516,9 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     var i = $("input"); i.id = "mfText"; i.maxLength = 1000; i.placeholder = "Ketik pesan"; i.enterKeyHint = "send";
     var go = ib("mfGo", "Kirim", "send", "send"); go.hidden = true;
     var mic = ib("mfMic", "Pesan suara", "mic", "ib", startRec);
+    var dk = "mm-draft-" + chat.id; if (!keepV) { try { keepV = localStorage.getItem(dk) || ""; } catch (e) {} }
     i.value = keepV; go.hidden = !keepV.trim(); mic.hidden = !!keepV.trim();
+    i.addEventListener("input", function () { try { if (i.value) localStorage.setItem(dk, i.value); else localStorage.removeItem(dk); } catch (e) {} });
     function swapSend() { var has = !!i.value.trim(); go.hidden = !has; mic.hidden = has; }
     i.addEventListener("input", swapSend);
     var plus = ib("mfPlus", "Lainnya", "plus", "ib", function () { openPlus(fi); });
@@ -441,7 +527,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
       var q = mm[1].toLowerCase(), list = memberNames(f).filter(function (n) { return n.toLowerCase().indexOf(q) === 0; }); if (!list.length) { mst.hidden = true; return; }
       list.slice(0, 6).forEach(function (n) { var b = $("button", "mfpill", "@" + n); b.type = "button"; b.onclick = function () { i.value = i.value.replace(/@([^\s@]*)$/, "@" + n + " "); mst.hidden = true; i.focus(); }; mst.appendChild(b); }); mst.hidden = false;
     });
-    function fire() { var v = i.value.trim(); if (!v) return; i.value = ""; swapSend(); if (mst) mst.hidden = true; send(v, "text"); }
+    function fire() { var v = i.value.trim(); if (!v) return; i.value = ""; try { localStorage.removeItem(dk); } catch (e) {} swapSend(); if (mst) mst.hidden = true; send(v, "text"); }
     go.onclick = fire; i.addEventListener("keydown", function (e) { if (e.key === "Enter") fire(); });
     c.appendChild(plus); c.appendChild(cb); c.appendChild(pb); c.appendChild(fi); c.appendChild(fc); c.appendChild(i); c.appendChild(sb); c.appendChild(mic); c.appendChild(go); cz.appendChild(c);
   }
@@ -449,12 +535,12 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
   async function sendTo(pid, g, text, kind, extra) {
     var now = Date.now(), ref = cdoc(pid, g), mr = ref.collection("msgs").doc();
     try {
-      var b = fs.batch(), big = kind === "image" || kind === "voice", doc = { from: me, text: big ? String(text) : String(text).slice(0, 1000), kind: kind, at: FV.serverTimestamp() };
+      var b = fs.batch(), big = kind === "image" || kind === "voice" || (kind === "sticker" && /^data:image\//.test(String(text))), doc = { from: me, text: big ? String(text) : String(text).slice(0, 1000), kind: kind, at: FV.serverTimestamp() };
       if (extra && extra.dur) doc.dur = Math.max(1, Math.min(120, Math.round(extra.dur)));
       if (extra && extra.reply) doc.reply = { i: String(extra.reply.i).slice(0, 40), n: String(extra.reply.n || "").slice(0, 24), t: String(extra.reply.t || "").slice(0, 80) };
       if (extra && extra.opts) doc.opts = extra.opts.slice(0, 6).map(function (x) { return String(x).slice(0, 60); });
       b.set(mr, doc);
-      b.update(ref, { lastText: kind === "sticker" ? text : (LASTTXT[kind] || String(text).slice(0, 80)), lastAt: FV.serverTimestamp(), lastFrom: me, ["read." + me]: now });
+      b.update(ref, { lastText: kind === "sticker" ? ((window.MMX && MMX.isSticker(text)) || /^data:image\//.test(String(text)) ? "🐾 Stiker" : text) : (LASTTXT[kind] || String(text).slice(0, 80)), lastAt: FV.serverTimestamp(), lastFrom: me, ["read." + me]: now });
       await b.commit();
     } catch (e) { toast("Pesan gagal terkirim."); }
   }
@@ -697,10 +783,12 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
       else if (k === "poll") pollBody(bb, m);
       else if (k === "loc") locBody(bb, m);
       else if (k === "contact") contactBody(bb, m, mine);
+      else if (k === "sticker" && window.MMX && MMX.isSticker(m.text)) { bb.appendChild(MMX.stickerEl(m.text, 110)); }
+      else if (k === "sticker" && /^data:image\/(png|webp);base64,/.test(m.text || "")) { var si = $("img"); si.src = m.text; si.alt = "stiker"; si.style.cssText = "width:120px;height:120px;object-fit:contain;display:block"; bb.appendChild(si); }
       else hit = fillText(bb, m, f);
       if (hit) bb.classList.add("mention");
       if (k === "text" && auto && ix >= autoFrom) showTr(bb, m, true);
-      var t = $("div", "mft", (mine && !chat.g && ms(m.at) <= rd ? "Dibaca\n" : "") + hhmm(m.at)); t.style.whiteSpace = "pre-line";
+      var t = $("div", "mft", (mine && !chat.g && !m.pend && ms(m.at) <= rd ? "Dibaca\n" : "") + (mine ? (m.pend ? "🕓 " : "✓ ") : "") + hhmm(m.at)); t.style.whiteSpace = "pre-line";
       var holder = bb, chips = reactChips(m), isAi = String(m.from).indexOf("ai:") === 0;
       if ((chat.g && !mine) || chips) {
         holder = $("div", "mfcol");
@@ -741,7 +829,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
   async function reportFlow() {
     var why = window.prompt("Alasan laporan (spam / pelecehan / lainnya):", "spam"); if (why == null) return;
     var note = (window.prompt("Catatan singkat (opsional):", "") || "").slice(0, 300);
-    var sample = chat.msgs.slice(-10).map(function (m) { return { from: m.from, text: m.kind === "image" ? "[foto]" : String(m.text).slice(0, 200), at: ms(m.at) }; });
+    var sample = chat.msgs.slice(-10).map(function (m) { return { from: m.from, text: (m.kind === "image" || String(m.text).length > 400) ? "[foto]" : String(m.text).slice(0, 200), at: ms(m.at) }; });
     try { await fs.collection("reports").add({ by: me, target: chat.o, pair: chat.id, reason: String(why).slice(0, 40), note: note, sample: sample, at: Date.now() }); toast("Laporan terkirim. Terima kasih."); } catch (e) { toast("Gagal mengirim laporan."); }
   }
 
@@ -781,7 +869,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     aiBusy[g.id] = 1;
     try {
       await new Promise(function (r) { setTimeout(r, 1500 + Math.random() * 2500); });
-      var lines = msgs.filter(function (x) { return x.kind !== "call"; }).map(function (x) { return { who: nameIn(g, x), text: (x.kind === "text" || x.kind === "sticker") ? String(x.text).slice(0, 200) : "[" + x.kind + "]" }; });
+      var lines = msgs.filter(function (x) { return x.kind !== "call"; }).map(function (x) { return { who: nameIn(g, x), text: (x.kind === "text" || (x.kind === "sticker" && String(x.text).length < 40)) ? String(x.text).slice(0, 200) : "[" + x.kind + "]" }; });
       var out = await window.mmAI.reply(pick[0], g.name, lines, pick[1] || pick[0]);
       if (out) {
         var ref = fs.collection("groups").doc(g.id), mr = ref.collection("msgs").doc(), b = fs.batch(), tx = String(out).slice(0, 300);
@@ -796,6 +884,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     unsubs.push(fs.collection("groups").where("members", "array-contains", me).onSnapshot(function (s) {
       groups = []; s.forEach(function (d) { var x = d.data(); x.id = d.id; groups.push(x); });
       var ids = {}; groups.forEach(function (g) { g.members.forEach(function (u) { ids[u] = 1; }); });
+      checkIncoming(groups, true);
       Promise.all(Object.keys(ids).map(loadName)).then(refresh); refresh(); watchAi();
       if (chat && chat.g && view === "chat") renderChatHead();
     }, function () {}));
@@ -809,6 +898,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
   var call = null, ringCtx = null, ringT = null;
   function startRing(low) {
     stopRing();
+    if (window.MMX && MMX.ring) { try { MMX.ring.start(low); } catch (e) {} if (!low) { try { if (navigator.vibrate) navigator.vibrate([400, 250, 400, 1200, 400, 250, 400]); } catch (e) {} } return; }
     try {
       var A = window.AudioContext || window.webkitAudioContext; if (!A) return; ringCtx = ringCtx || new A(); if (ringCtx.state === "suspended") ringCtx.resume();
       var beep = function () { [0, 0.25].forEach(function (d) { var o = ringCtx.createOscillator(), g = ringCtx.createGain(); o.type = "sine"; o.frequency.value = low ? 420 : (d ? 660 : 520); g.gain.value = low ? 0.04 : 0.09; o.connect(g); g.connect(ringCtx.destination); o.start(ringCtx.currentTime + d); o.stop(ringCtx.currentTime + d + 0.2); }); };
@@ -816,7 +906,7 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     } catch (e) {}
     if (!low) { try { if (navigator.vibrate) navigator.vibrate([400, 250, 400, 1200, 400, 250, 400]); } catch (e) {} }
   }
-  function stopRing() { if (ringT) { clearInterval(ringT); ringT = null; } try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {} }
+  function stopRing() { try { if (window.MMX && MMX.ring) MMX.ring.stop(); } catch (e) {} if (ringT) { clearInterval(ringT); ringT = null; } try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {} }
   function getMedia(kind) { return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: kind === "video" ? { facingMode: "user" } : false }); }
   function callName() { var f = friends.filter(function (x) { return x.id === call.pair; })[0]; return f ? nameOf(other(f)) : "Teman"; }
   function fmtDur(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
@@ -1009,20 +1099,23 @@ CSS += ".mfr{height:100vh;height:100dvh;bottom:auto;align-items:stretch}" +
     if (started) return; ctx = window.mmCtx; if (!ctx || !ctx.user) return;
     fs = ctx.fs; FV = ctx.fb.firestore.FieldValue; me = ctx.user.uid;
     try { await ensureProfile(); } catch (e) { return; }
-    started = true; listen(); listenExtra(); ensureEntries();
+    try { if (window.MMX && !PACKS.__mx) { PACKS.unshift({ i: "🐾", l: MMX.stickers }); PACKS.__mx = 1; } } catch (e) {}
+    started = true; listen(); listenExtra(); ensureEntries(); setTimeout(pushMyProfile, 1500);
     new MutationObserver(function () { ensureEntries(); }).observe(document.body, { childList: true, subtree: true });
     var m = /[?&]add=([A-Za-z0-9-]+)/.exec(location.search);
     if (m) { openList("MM-" + normCode(m[1])); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
   }
   window.mmFriends = {
     ready: function () { return started; },
-    list: function () { return friends.map(function (f) { return { id: f.id, uid: other(f), name: nameOf(other(f)), last: f.lastText || "", at: ms(f.lastAt), unread: unread(f), blocked: !!f.blocked }; }); },
+    list: function () { return friends.map(function (f) { return { id: f.id, uid: other(f), photo: (profs[other(f)] || {}).ph || "", name: nameOf(other(f)), last: f.lastText || "", at: ms(f.lastAt), unread: unread(f), blocked: !!f.blocked }; }); },
     glist: function () { return groups.map(function (g) { return { id: g.id, name: g.name, n: g.members.length, ai: g.ai || [], last: g.lastText || "", at: ms(g.lastAt), unread: unread(g) }; }); },
     openScan: function () { if (started) { addTab = "qr"; openList(); } },
     markAllRead: function () { if (!started) return; friends.filter(unread).forEach(function (f) { cdoc(f.id, false).update("read." + me, Date.now()).catch(function () {}); }); groups.filter(unread).forEach(function (g) { cdoc(g.id, true).update("read." + me, Date.now()).catch(function () {}); }); },
     birthdays: function () { return friends.filter(function (f) { return isBd(other(f)); }).map(function (f) { return nameOf(other(f)); }); },
     reloadProfile: async function () { if (!started) return; try { await ensureProfile(); if (view === "list") renderList(); refresh(); } catch (e) {} },
     openChat: function (pid) { if (started) openChat(pid, false, true); },
+    openProfile: function (uid) { openProfile(uid); },
+    enablePush: function () { return enablePush(); },
     openGroup: function (gid) { if (started) openChat(gid, true, true); },
     createGroup: function (name, uids, ais) { return createGroup(name, uids, ais); },
     openList: function () { if (started) openList(); },

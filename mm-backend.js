@@ -44,6 +44,45 @@
   function msg(e) { return MSG[e && e.code] || ("Gagal: " + ((e && e.message) || "coba lagi")); }
 
   var LOGO = "data:image/png;base64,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";
+  var MON = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"], MDAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var CSS2 = ".mmcalov{position:fixed;inset:0;z-index:100000;background:rgba(30,20,60,.45);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans JP',system-ui,sans-serif}" +
+    ".mmcal{width:100%;max-width:340px;background:#fff;color:#2a2150;border-radius:22px;padding:16px;box-shadow:0 18px 50px rgba(60,30,120,.35)}.mmcalh{display:flex;align-items:center;justify-content:space-between}.mmcalh b{font-size:18px}.mmcalh button{border:0;background:#efe9ff;color:#7a4fe0;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}" +
+    ".mmcals{text-align:center;font-size:12px;color:#8b84a8;margin:2px 0 8px}.mmcalg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.mmcalg i{font-style:normal;font-size:12px;font-weight:700;color:#8b84a8;padding:4px 0}.mmcalg button{border:0;background:transparent;color:inherit;height:38px;border-radius:50%;font-size:15px;cursor:pointer}.mmcalg button.on{background:#7a4fe0;color:#fff;font-weight:700}" +
+    ".mmcalf{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.mmcalf button{border:0;background:#efe9ff;color:#5a3cb0;border-radius:20px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer}.mmcalf .ok{background:#7a4fe0;color:#fff}.mmcalf .ok[disabled]{background:#d9d4e6}" +
+    ".mmgate .calbtn{border:1px solid #d9d4e6;background:#fff;color:#2a2150;border-radius:14px;height:46px;font-size:15px;text-align:left;padding:0 14px;cursor:pointer;font-family:inherit}";
+  function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var gsiLoad = null;
+  function gsiPick(cid) {
+    return new Promise(function (resolve) {
+      var fin = false; function end(v) { if (!fin) { fin = true; resolve(v); } }
+      setTimeout(function () { end(null); }, 20000);
+      (gsiLoad = gsiLoad || new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); })).then(function () {
+        try {
+          google.accounts.id.initialize({ client_id: cid, callback: function (r) { end(r && r.credential ? r.credential : null); }, auto_select: false, cancel_on_tap_outside: true, use_fedcm_for_prompt: true });
+          google.accounts.id.prompt(function (n) { try { if ((n.isNotDisplayed && n.isNotDisplayed()) || (n.isSkippedMoment && n.isSkippedMoment()) || (n.isDismissedMoment && n.isDismissedMoment() && n.getDismissedReason() !== "credential_returned")) end(null); } catch (e) {} });
+        } catch (e) { end(null); }
+      }, function () { end(null); });
+    });
+  }
+  function openCal(cur, cb) {
+    var ok0 = /^\d\d-\d\d$/.test(cur || ""), m = ok0 ? +cur.slice(0, 2) - 1 : new Date().getMonth(), d0 = ok0 ? +cur.slice(3) : 0;
+    var old = document.getElementById("mmCal"); if (old) old.remove();
+    var ov = mk("div", "mmcalov"); ov.id = "mmCal";
+    function draw() {
+      ov.textContent = ""; var box = mk("div", "mmcal"); box.setAttribute("role", "dialog"); var hd = mk("div", "mmcalh");
+      var pv = mk("button", "", "‹"), nx = mk("button", "", "›"); pv.type = nx.type = "button"; pv.setAttribute("aria-label", "Bulan sebelumnya"); nx.setAttribute("aria-label", "Bulan berikutnya");
+      pv.onclick = function () { m = (m + 11) % 12; d0 = 0; draw(); }; nx.onclick = function () { m = (m + 1) % 12; d0 = 0; draw(); };
+      hd.appendChild(pv); hd.appendChild(mk("b", "", MON[m])); hd.appendChild(nx); box.appendChild(hd); box.appendChild(mk("div", "mmcals", "Tahun tidak disimpan"));
+      var g = mk("div", "mmcalg"), first = new Date(2000, m, 1).getDay();
+      ["M", "S", "S", "R", "K", "J", "S"].forEach(function (x) { g.appendChild(mk("i", "", x)); });
+      for (var i = 0; i < first; i++) g.appendChild(mk("span"));
+      for (var d = 1; d <= MDAYS[m]; d++) (function (d) { var b = mk("button", d === d0 ? "on" : "", String(d)); b.type = "button"; b.onclick = function () { d0 = d; draw(); }; g.appendChild(b); })(d);
+      box.appendChild(g); var ft = mk("div", "mmcalf"), hp = mk("button", "", "Hapus"), cl = mk("button", "", "Batal"), ok = mk("button", "ok", "Pilih"); hp.type = cl.type = ok.type = "button"; ok.disabled = !d0; ok.id = "mmCalOk";
+      hp.onclick = function () { ov.remove(); cb(""); }; cl.onclick = function () { ov.remove(); }; ok.onclick = function () { if (d0) { ov.remove(); cb(("0" + (m + 1)).slice(-2) + "-" + ("0" + d0).slice(-2)); } };
+      ft.appendChild(hp); ft.appendChild(cl); ft.appendChild(ok); box.appendChild(ft); ov.appendChild(box);
+    }
+    ov.addEventListener("click", function (e) { if (e.target === ov) ov.remove(); }); draw(); document.body.appendChild(ov);
+  }
   var CSS = ".mmgate{position:fixed;inset:0;z-index:99999;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:0;background:#f3eefc;font-family:'Noto Sans JP',system-ui,sans-serif;color:#2a2150}" +
     ".mmgate .card{width:100%;max-width:420px;min-height:100%;box-sizing:border-box;background:#fff;padding:clamp(28px,8vh,64px) 26px 28px;display:flex;flex-direction:column;gap:12px}" +
     "@media(min-width:700px){.mmgate{align-items:center;padding:24px}.mmgate .card{min-height:0;border-radius:18px;box-shadow:0 12px 50px rgba(70,40,140,.18);padding:36px 30px}}" +
@@ -82,13 +121,15 @@
       '<label class="fl" for="spId">ID M&amp;M\'s</label><div class="idw"><span>@</span><input id="spId" type="text" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="idunikmu"></div>' +
       '<div class="hint" id="spHint">4-20 karakter: huruf kecil, angka, titik, garis bawah, atau strip.</div>' +
       '<label class="fl" for="spBio">Bio (opsional)</label><textarea id="spBio" maxlength="80" placeholder="Ceritakan sedikit tentang dirimu"></textarea>' +
-      '<label class="fl" for="spBd">Ulang tahun (opsional, tahun tidak disimpan)</label><input id="spBd" type="date">' +
+      '<label class="fl" for="spBd">Ulang tahun (opsional, tahun tidak disimpan)</label><input id="spBd" type="hidden"><button type="button" class="calbtn" id="spBdBtn">Pilih tanggal</button>' +
       '<div class="err" id="spErr" role="alert"></div>' +
       '<button type="button" class="pri" id="spSave">' + (first || !prof.handle ? 'Simpan &amp; mulai' : 'Simpan') + '</button>' +
       '<button type="button" class="lnk" id="spSkip" ' + (first ? 'hidden' : '') + '>' + (prof.handle ? 'Batal' : 'Nanti saja') + '</button>';
     var $ = function (i) { return card.querySelector("#" + i); };
     $("spName").value = base; $("spBio").value = String(prof.bio || "");
-    if (/^\d\d-\d\d$/.test(prof.bd || "")) $("spBd").value = "2000-" + prof.bd;
+    if (/^\d\d-\d\d$/.test(prof.bd || "")) $("spBd").value = prof.bd;
+    function bdLabel() { var v = $("spBd").value; $("spBdBtn").textContent = /^\d\d-\d\d$/.test(v) ? "🎂 " + (+v.slice(3)) + " " + MON[+v.slice(0, 2) - 1] : "Pilih tanggal"; }
+    bdLabel(); $("spBdBtn").onclick = function () { openCal($("spBd").value, function (v) { $("spBd").value = v; bdLabel(); }); };
     var slug = base.toLowerCase().replace(/[^a-z0-9._-]+/g, "").slice(0, 14);
     $("spId").value = prof.handle || (slug.length >= 3 ? slug + Math.floor(100 + Math.random() * 900) : "");
     function ini() { var n = $("spName").value.trim(); $("spAv").textContent = (n ? n.charAt(0) : "?").toUpperCase(); }
@@ -117,7 +158,7 @@
         if (state === "bad") { err.textContent = "ID itu sudah dipakai."; return; }
         $("spSave").disabled = true;
         try {
-          var b = fs.batch(), pr = { name: name, handle: h, bio: bio, bd: /^\d{4}-\d\d-\d\d$/.test(bdv) ? bdv.slice(5) : "", at: prof.at || Date.now() };
+          var b = fs.batch(), pr = { name: name, handle: h, bio: bio, bd: /^\d\d-\d\d$/.test(bdv) ? bdv : "", at: prof.at || Date.now() };
           if (h !== prof.handle) b.set(fs.collection("handles").doc(h), { uid: u.uid });
           if (prof.handle && prof.handle !== h) b.delete(fs.collection("handles").doc(prof.handle));
           b.set(fs.collection("profiles").doc(u.uid), pr, { merge: true });
@@ -135,14 +176,14 @@
   }
   async function showSetupOverlay(u) {
     var g = document.createElement("div"); g.className = "mmgate"; g.id = "mmSetup";
-    var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+    var st = document.createElement("style"); st.textContent = CSS + CSS2; document.head.appendChild(st);
     var c = document.createElement("div"); c.className = "card"; g.appendChild(c); document.body.appendChild(g);
     var okS = await showSetupIn(c, u, false); g.remove(); st.remove(); if (okS) { try { document.dispatchEvent(new Event("mm-profile-changed")); } catch (e) {} }
   }
 
   function showGate() {
     return new Promise(function (resolve) {
-      var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+      var st = document.createElement("style"); st.textContent = CSS + CSS2; document.head.appendChild(st);
       var g = document.createElement("div"); g.className = "mmgate"; g.id = "mmGate";
       g.innerHTML = '<div class="card"><img class="logo" src="' + LOGO + '" alt=""><div class="brand">M&amp;M\'s</div>' +
         '<div class="tabs" id="mmTabs" role="tablist"><button type="button" id="mmTabIn" role="tab" aria-selected="true">Log in</button><button type="button" id="mmTabUp" role="tab" aria-selected="false">Sign up</button></div>' +
@@ -273,7 +314,12 @@
       $("mmGoogle").onclick = async function () {
         if (busy) return;
         lock(true); say("");
-        var prov = new fb.auth.GoogleAuthProvider();
+        var prov = new fb.auth.GoogleAuthProvider(), cid = (window.MM_FIREBASE || {}).googleClientId;
+        if (cid) {
+          say("Membuka pilihan akun Google…");
+          try { var tok = await gsiPick(cid); if (tok) { var rc = await auth.signInWithCredential(fb.auth.GoogleAuthProvider.credential(tok)); done(rc.user); return; } } catch (e0) { if (e0 && e0.code && e0.code !== "auth/invalid-credential") { say(msg(e0)); lock(false); return; } }
+          say("");
+        }
         try { var r = await auth.signInWithPopup(prov); done(r.user); }
         catch (e) {
           if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) { try { await auth.signInWithRedirect(prov); return; } catch (e2) { e = e2; } }

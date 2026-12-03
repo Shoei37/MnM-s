@@ -25,6 +25,7 @@
 })();
 </script>
 <script src="firebase-config.js"></script>
+<script src="mm-extra.js"></script>
 <script src="mm-backend.js"></script>
 <script src="mm-sync.js"></script>
 <script src="mm-qr.js"></script>
@@ -463,6 +464,29 @@ button.avatar:focus-visible { outline: 2px solid var(--lang-on-bg); outline-offs
 .avatar.sm { width: 34px; height: 34px; align-self: center; }
 .avatar.md { width: 46px; height: 46px; align-self: center; }
 .avatar.big { width: 92px; height: 92px; align-self: center; }
+.cropov { position: absolute; inset: 0; z-index: 3000; background: rgba(15,10,30,.82); display: flex; align-items: center; justify-content: center; padding: 14px; }
+.cropbox { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #fff; }
+.cropt { font-size: 17px; font-weight: 700; }
+.cropst { position: relative; overflow: hidden; border-radius: 14px; touch-action: none; background: #000; box-shadow: 0 0 0 2px rgba(255,255,255,.7); cursor: grab; }
+.cropst.sq { border-radius: 18px; }
+.croprow { display: flex; align-items: center; gap: 10px; width: 86%; }
+.cropz { flex: 1; accent-color: #b79cff; height: 32px; }
+.cropzb { border: 0; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 22px; cursor: pointer; }
+.crophint { font-size: 12.5px; opacity: .75; text-align: center; }
+.cropbtns { display: flex; gap: 10px; width: 86%; }
+.cropno, .cropok { flex: 1; border: 0; border-radius: 22px; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.cropno { background: rgba(255,255,255,.2); color: #fff; } .cropok { background: #b79cff; color: #26124f; }
+.hero .pf-head .avatar.big { border-radius: 22px; }
+.ravatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.top .back, .gv-head button, .reel-head button, #mmFr .mfb.back, .mfr .mfb.back { position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.top .back::after, .gv-head button::after, .reel-head button::after { content: ""; position: absolute; inset: -8px; }
+.top .back { min-width: 44px; min-height: 44px; }
+/* v53: area ketuk lebih besar (min ~44px) tanpa mengubah tampilan */
+#searchBtn, #callBtn, #calBtnChat, #menuBtn, #btnPlus, #btnCam, #btnPhoto, #btnSmile, #mic, #setClose, #hdStudy, #hdCal, #bellBtn, #hdPlus, #gearBtn, #tScan, .ustar, #backBtn { position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#searchBtn::after, #callBtn::after, #calBtnChat::after, #menuBtn::after { content: ""; position: absolute; inset: -11px -6px; }
+#btnPlus::after, #btnCam::after, #btnPhoto::after, #btnSmile::after, #mic::after { content: ""; position: absolute; inset: -8px -4px; }
+#setClose::after, #hdStudy::after, #hdCal::after, #bellBtn::after, #hdPlus::after, #gearBtn::after, #tScan::after, .ustar::after { content: ""; position: absolute; inset: -6px; }
+#ttabT, #ttabF, .chip { min-height: 40px; }
 .avatar.ghost { pointer-events: none; }
 .top .who { flex: 1; min-width: 0; display: flex; flex-direction: row; align-items: center; gap: 10px; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; color: inherit; font-family: inherit; }
 .top .who:focus-visible { outline: 2px solid var(--lang-on-bg); outline-offset: 3px; border-radius: 8px; }
@@ -893,7 +917,7 @@ button:focus:not(:focus-visible) { outline: none; }
 .hero-ic { border: 0; background: none; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer; }
 .hero-mid { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .hero .pf-head { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
-.hero .pf-head .avatar.big { width: 124px; height: 124px; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+.hero .pf-head .avatar.big { width: 168px; height: 168px; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
 .hero .pf-name { font-size: 25px; }
 .hero .pf-status, .hero .pf-mood { color: rgba(255,255,255,.85); }
 .hero .ptag { background: rgba(255,255,255,.2); color: #fff; }
@@ -1814,6 +1838,12 @@ body { position: fixed; inset: 0; width: 100%; }
                 <button type="button" class="swatch" data-wall="sakura" data-i18n-aria="wSakura" aria-pressed="false" style="background:var(--wall-sakura)"></button>
                 <button type="button" class="swatch" data-wall="mint" data-i18n-aria="wMint" aria-pressed="false" style="background:var(--wall-mint)"></button>
                 <button type="button" class="swatch" data-wall="sand" data-i18n-aria="wSand" aria-pressed="false" style="background:var(--wall-sand)"></button>
+                <button type="button" class="swatch" data-wall="hearts" data-i18n-aria="wHearts" aria-pressed="false" style="background:var(--wall-hearts)"></button>
+                <button type="button" class="swatch" data-wall="stars" data-i18n-aria="wStars" aria-pressed="false" style="background:var(--wall-stars)"></button>
+                <button type="button" class="swatch" data-wall="night" data-i18n-aria="wNight" aria-pressed="false" style="background:var(--wall-night)"></button>
+                <button type="button" class="swatch" data-wall="waves" data-i18n-aria="wWaves" aria-pressed="false" style="background:var(--wall-waves)"></button>
+                <button type="button" class="swatch" data-wall="leaves" data-i18n-aria="wLeaves" aria-pressed="false" style="background:var(--wall-leaves)"></button>
+                <button type="button" class="swatch" data-wall="dots" data-i18n-aria="wDots" aria-pressed="false" style="background:var(--wall-dots)"></button>
               </div>
             </div>
           </div>
@@ -2023,6 +2053,12 @@ body { position: fixed; inset: 0; width: 100%; }
                 <button type="button" class="swatch" data-wall="sakura" data-i18n-aria="wSakura" aria-pressed="false" style="background:var(--wall-sakura)"></button>
                 <button type="button" class="swatch" data-wall="mint" data-i18n-aria="wMint" aria-pressed="false" style="background:var(--wall-mint)"></button>
                 <button type="button" class="swatch" data-wall="sand" data-i18n-aria="wSand" aria-pressed="false" style="background:var(--wall-sand)"></button>
+                <button type="button" class="swatch" data-wall="hearts" data-i18n-aria="wHearts" aria-pressed="false" style="background:var(--wall-hearts)"></button>
+                <button type="button" class="swatch" data-wall="stars" data-i18n-aria="wStars" aria-pressed="false" style="background:var(--wall-stars)"></button>
+                <button type="button" class="swatch" data-wall="night" data-i18n-aria="wNight" aria-pressed="false" style="background:var(--wall-night)"></button>
+                <button type="button" class="swatch" data-wall="waves" data-i18n-aria="wWaves" aria-pressed="false" style="background:var(--wall-waves)"></button>
+                <button type="button" class="swatch" data-wall="leaves" data-i18n-aria="wLeaves" aria-pressed="false" style="background:var(--wall-leaves)"></button>
+                <button type="button" class="swatch" data-wall="dots" data-i18n-aria="wDots" aria-pressed="false" style="background:var(--wall-dots)"></button>
               </div>
             </div>
           </div>
@@ -2257,6 +2293,7 @@ body { position: fixed; inset: 0; width: 100%; }
     wSakura: ["さくら", "Sakura", "Sakura"],
     wMint: ["ミント", "Mint", "Mint"],
     wSand: ["すな", "Pasir", "Sand"],
+    wHearts: ["ハート", "Hati", "Hearts"], wStars: ["ほし", "Bintang", "Stars"], wNight: ["よぞら", "Malam", "Night"], wWaves: ["なみ", "Ombak", "Waves"], wLeaves: ["はっぱ", "Daun", "Leaves"], wDots: ["みずたま", "Polkadot", "Polka dots"],
     attach: ["添付", "Lampirkan", "Attach"],
     photo: ["写真", "Foto", "Photo"],
     voice: ["音声", "Suara", "Voice"],
@@ -2946,7 +2983,7 @@ body { position: fixed; inset: 0; width: 100%; }
       if (p.fav) x.fav = 1;
       if (p.mark) x.mark = 1;
       if (p.hideAt) x.hideAt = ms(p.hideAt);
-      if (["sky", "sakura", "mint", "sand", "custom"].indexOf(p.wall) >= 0) x.wall = p.wall;
+      if (["sky", "sakura", "mint", "sand", "hearts", "stars", "night", "waves", "leaves", "dots", "custom"].indexOf(p.wall) >= 0) x.wall = p.wall;
       if (["rose", "mint", "sky", "amber", "violet"].indexOf(p.bub) >= 0) x.bub = p.bub;
       if (Object.keys(x).length) r[id] = x;
     });
@@ -3088,7 +3125,7 @@ body { position: fixed; inset: 0; width: 100%; }
     if (s.lang && S[s.lang]) lang = s.lang;
     if (s.speed === 0.5 || s.speed === 1 || s.speed === 2) speed = s.speed;
     if (typeof s.sound === "boolean") soundOn = s.sound;
-    if (["sky", "sakura", "mint", "sand", "custom"].indexOf(s.wall) >= 0) wall = s.wall;
+    if (["sky", "sakura", "mint", "sand", "hearts", "stars", "night", "waves", "leaves", "dots", "custom"].indexOf(s.wall) >= 0) wall = s.wall;
     if (typeof s.ai === "boolean") aiOn = s.ai;
     if (typeof s.greet === "boolean") greetOn = s.greet;
     if (Array.isArray(s.keeps)) keeps = s.keeps.filter(function (k) { return k && k.t && k.ch; }).slice(0, 100);
@@ -3119,6 +3156,7 @@ body { position: fixed; inset: 0; width: 100%; }
     var o = settingsObj();
     writeLocal(K_SET, o);
     dbWrite("settings", o);
+    try { clearTimeout(window.__mmMeT); window.__mmMeT = setTimeout(function () { document.dispatchEvent(new Event("mm-me-changed")); }, 900); } catch (e) {}
   }
 
   /* ================= sound ================= */
@@ -3145,8 +3183,8 @@ body { position: fixed; inset: 0; width: 100%; }
       o.stop(t + dur + 0.02);
     } catch (e) {}
   }
-  function ping() { if (!soundOn || mute) return; tone(880, 0, 0.16, 0.07); tone(1318, 0.09, 0.22, 0.06); }
-  function pop() { if (!soundOn || mute) return; tone(560, 0, 0.09, 0.05); }
+  function ping() { if (!soundOn || mute) return; if (window.MMX) { MMX.msgSound(); return; } tone(880, 0, 0.16, 0.07); tone(1318, 0.09, 0.22, 0.06); }
+  function pop() { if (!soundOn || mute) return; if (window.MMX && MMX.settings.sfx) { MMX.sfx("send"); return; } tone(560, 0, 0.09, 0.05); }
 
   /* ================= formatting ================= */
   function fmtDay(ts) {
@@ -3367,6 +3405,7 @@ body { position: fixed; inset: 0; width: 100%; }
       body.appendChild(img);
     } else if (k === "sticker") {
       b.classList.add("sticker");
+      if (window.MMX && MMX.isSticker(m.emoji)) { body.appendChild(MMX.stickerEl(m.emoji, 104)); } else
       body.textContent = m.emoji;
       body.addEventListener("click", function () { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); });
     } else if (k === "call") {
@@ -4966,6 +5005,7 @@ body { position: fixed; inset: 0; width: 100%; }
     b.addEventListener("click", function () { hideTrays(); pushRecent(em); sendMine({ kind: "sticker", emoji: em }); });
     stickersEl.appendChild(b);
   });
+  if (window.MMX) MMX.fillTray(stickersEl, function (code) { hideTrays(); sendMine({ kind: "sticker", emoji: code }); MMX.sfx("sticker"); });
 
   function loadImg(file, cb) {
     function viaReader() {
@@ -4999,7 +5039,56 @@ body { position: fixed; inset: 0; width: 100%; }
       } catch (err) { cb(null); }
     });
   }
+  /* ---- pemotong foto dengan zoom & geser (profil dan sampul) ---- */
+  function cropImage(file, ar, ow, oh, maxChars, cb) {
+    loadImg(file, function (src, w, h) {
+      if (!src || !w || !h) { cb(null); return; }
+      var old = document.getElementById("cropOv"); if (old) old.remove();
+      var ov = el("div", "cropov"); ov.id = "cropOv"; ov.setAttribute("role", "dialog");
+      var vw = Math.min(window.innerWidth, 440), fw = Math.min(vw * 0.86, window.innerHeight * 0.52 * ar), fh = fw / ar;
+      var box = el("div", "cropbox"); box.appendChild(el("div", "cropt", T("写真を調整", "Atur foto", "Adjust photo")[lang]));
+      var st = el("div", "cropst"); st.style.width = fw + "px"; st.style.height = fh + "px"; if (ar === 1) st.classList.add("sq");
+      var cv = document.createElement("canvas"), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(fw * dpr); cv.height = Math.round(fh * dpr); cv.style.width = fw + "px"; cv.style.height = fh + "px"; st.appendChild(cv); box.appendChild(st);
+      var s0 = Math.max(fw / w, fh / h), z = 1, cx = w / 2, cy = h / 2;
+      function clamp() { var sc = s0 * z, hw = fw / (2 * sc), hh = fh / (2 * sc); cx = Math.min(w - hw, Math.max(hw, cx)); cy = Math.min(h - hh, Math.max(hh, cy)); }
+      function draw() { clamp(); var sc = s0 * z, g = cv.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(src, cx - fw / (2 * sc), cy - fh / (2 * sc), fw / sc, fh / sc, 0, 0, cv.width, cv.height); }
+      var zr = document.createElement("input"); zr.type = "range"; zr.min = "100"; zr.max = "500"; zr.value = "100"; zr.className = "cropz"; zr.id = "cropZ"; zr.setAttribute("aria-label", "Zoom");
+      var zo = el("button", "cropzb", "−"), zi = el("button", "cropzb", "+"); zo.type = zi.type = "button"; zo.setAttribute("aria-label", "Zoom out"); zi.setAttribute("aria-label", "Zoom in");
+      function setZ(v) { z = Math.min(5, Math.max(1, v)); zr.value = String(Math.round(z * 100)); draw(); }
+      zr.addEventListener("input", function () { setZ(zr.value / 100); }); zo.onclick = function () { setZ(z - 0.25); }; zi.onclick = function () { setZ(z + 0.25); };
+      var zrow = el("div", "croprow"); zrow.appendChild(zo); zrow.appendChild(zr); zrow.appendChild(zi); box.appendChild(zrow);
+      box.appendChild(el("div", "crophint", T("ドラッグで移動、ピンチやスライダーで拡大", "Geser untuk memindah, cubit atau slider untuk zoom", "Drag to move, pinch or slide to zoom")[lang]));
+      var pts = {}, last = null;
+      function dist() { var k = Object.keys(pts); if (k.length < 2) return 0; var a = pts[k[0]], b = pts[k[1]]; return Math.hypot(a.x - b.x, a.y - b.y); }
+      st.addEventListener("pointerdown", function (e) { try { st.setPointerCapture(e.pointerId); } catch (x) {} pts[e.pointerId] = { x: e.clientX, y: e.clientY }; last = Object.keys(pts).length > 1 ? dist() : null; });
+      st.addEventListener("pointermove", function (e) {
+        var pt = pts[e.pointerId]; if (!pt) return; var n = Object.keys(pts).length;
+        if (n >= 2) { pts[e.pointerId] = { x: e.clientX, y: e.clientY }; var d = dist(); if (last) setZ(z * d / last); last = d; return; }
+        cx -= (e.clientX - pt.x) / (s0 * z); cy -= (e.clientY - pt.y) / (s0 * z); pts[e.pointerId] = { x: e.clientX, y: e.clientY }; draw();
+      });
+      function up(e) { delete pts[e.pointerId]; last = null; } st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+      st.addEventListener("wheel", function (e) { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.1 : 0.9)); }, { passive: false });
+      var row = el("div", "cropbtns"), no = el("button", "cropno", T("キャンセル", "Batal", "Cancel")[lang]), ok = el("button", "cropok", T("決定", "Pilih", "Done")[lang]); no.type = ok.type = "button"; ok.id = "cropOk"; no.id = "cropNo";
+      no.onclick = function () { ov.remove(); cb(null); };
+      ok.onclick = function () {
+        try {
+          var sc = s0 * z, c = document.createElement("canvas"), W = ow, H = oh, d = "";
+          for (var k = 0; k < 6; k++) {
+            c.width = Math.round(W); c.height = Math.round(H); var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+            g.drawImage(src, cx - fw / (2 * sc), cy - fh / (2 * sc), fw / sc, fh / sc, 0, 0, c.width, c.height);
+            var q = [0.82, 0.68, 0.55, 0.42]; for (var i = 0; i < q.length; i++) { d = c.toDataURL("image/jpeg", q[i]); if (d.length <= maxChars) break; }
+            if (d.length <= maxChars) break; W *= 0.85; H *= 0.85;
+          }
+          ov.remove(); cb(d.length <= maxChars ? d : null);
+        } catch (err) { ov.remove(); cb(null); }
+      };
+      row.appendChild(no); row.appendChild(ok); box.appendChild(row); ov.appendChild(box); $("phone") ? $("phone").appendChild(ov) : document.body.appendChild(ov); draw();
+    });
+  }
   function readAvatar(file, cb) {
+    return cropImage(file, 1, 256, 256, 29500, cb);
+  }
+  function readAvatarOld(file, cb) {
     loadImg(file, function (src, w, h) {
       if (!src || !w || !h) { cb(null); return; }
       try {
@@ -5016,6 +5105,9 @@ body { position: fixed; inset: 0; width: 100%; }
     });
   }
   function readCover(file, cb) {
+    return cropImage(file, 9 / 16, 360, 640, 50000, cb);
+  }
+  function readCoverOld(file, cb) {
     loadImg(file, function (src, w, h) {
       if (!src || !w || !h) { cb(null); return; }
       try {
@@ -6046,6 +6138,7 @@ body { position: fixed; inset: 0; width: 100%; }
     { id: "defense", cat: "action", e: "🌻", c: "#4caf50", n: T("ガーデンガード", "Kebun Tanaman", "Plant Garden"), d: T("植物で庭を守れ・20ステージ", "Lindungi kebun dengan tanaman · 20 stage", "Defend with plants · 20 stages") },
     { id: "sling", cat: "action", land: true, e: "🎯", c: "#e5484d", n: T("パチンコ", "Ketapel", "Slingshot"), d: T("引いて放ってタワーを崩そう", "Tarik, lepas, robohkan menara", "Pull, release, topple the towers") },
     { id: "chess", cat: "puzzle", e: "♟️", c: "#6b8e23", n: T("チェス", "Catur vs AI", "Chess vs AI"), d: T("AIと対戦・3段階", "Lawan AI · 3 tingkat", "Play the AI · 3 levels") },
+    { id: "story", cat: "story", e: "🥖", c: "#d9822b", n: T("ロティ・トゥンガマラム", "Roti Tengah Malam", "Midnight Bakery"), d: T("選択で変わる物語・4エンディング", "Cerita bercabang · 4 ending", "Branching story · 4 endings") },
     { id: "piano", cat: "music", e: "🎹", c: "#f59e0b", n: T("ミニピアノ", "Piano mini", "Mini piano"), d: T("自由に弾いてみよう", "Bebas bermain", "Play freely") }
   ];
   var gv = { id: "", t: null, tick: null };
@@ -6063,11 +6156,13 @@ body { position: fixed; inset: 0; width: 100%; }
     clearInterval(gv.tick); clearTimeout(gv.t);
     gLand(!!g.land);
     $("gvBody").className = "gv-body";
-    ({ kanji: gKanji, math: gMath, phys: gPhys, ear: gEar, piano: gPiano, block: gBlock, defense: gDefense, sling: gSling, chess: gChess })[id]();
+    ({ kanji: gKanji, math: gMath, phys: gPhys, ear: gEar, piano: gPiano, block: gBlock, defense: gDefense, sling: gSling, chess: gChess, story: function () { MMX.story($("gvBody"), gInfo); } })[id]();
+    try { if (window.MMX && MMX.settings.music) MMX.music.play(id === "story" ? "story" : "game"); } catch (e) {}
   }
   function closeGame() {
     clearInterval(gv.tick); clearTimeout(gv.t);
     $("gameView").hidden = true;
+    try { if (window.MMX) { if (MMX.settings.music) MMX.music.play("home"); else MMX.music.stop(); } } catch (e) {}
     gLand(false);
     if (tab === "app") renderApp();
   }
@@ -6086,8 +6181,8 @@ body { position: fixed; inset: 0; width: 100%; }
     }
     host.appendChild(wrap); setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 3200);
   }
-  function sfxOk(streak) { if (!soundOn || mute) return; var b = 523.25 * Math.pow(2, Math.min(streak, 7) / 12 * 2); tone(b, 0, 0.12, 0.07); tone(b * 1.5, 0.08, 0.2, 0.06); }
-  function sfxNg() { if (!soundOn || mute) return; tone(196, 0, 0.18, 0.07); tone(147, 0.12, 0.28, 0.07); }
+  function sfxOk(streak) { if (!soundOn || mute) return; if (window.MMX && MMX.settings.sfx) { MMX.sfx("ok"); return; } var b = 523.25 * Math.pow(2, Math.min(streak, 7) / 12 * 2); tone(b, 0, 0.12, 0.07); tone(b * 1.5, 0.08, 0.2, 0.06); }
+  function sfxNg() { if (!soundOn || mute) return; if (window.MMX && MMX.settings.sfx) { MMX.sfx("ng"); return; } tone(196, 0, 0.18, 0.07); tone(147, 0.12, 0.28, 0.07); }
   var CHEER = {
     minnie: { hi: T("すごい…!ちょっと見直したかも💜", "Hebat… aku jadi kagum 💜", "Wow… I'm kinda impressed 💜"), mid: T("いい感じ!もう少しで満点だよ", "Bagus! Dikit lagi sempurna", "Nice! Almost perfect."), lo: T("大丈夫、一緒にもう一回やろ?", "Gapapa, yuk ulang bareng-bareng?", "It's okay, wanna try again together?") },
     candy: { hi: T("すごっ!完敗だわ…😳", "Wih, aku kalah telak… 😳", "Wow, you crushed me… 😳"), mid: T("まあまあね。次は負けないよ!", "Lumayan lah. Awas, lain kali aku menang!", "Not bad. I'll beat you next time!"), lo: T("もう一回やろ?まだいけるよ!", "Ayo ulang, kamu pasti bisa!", "Go again, you've got this!") },
@@ -6110,6 +6205,7 @@ body { position: fixed; inset: 0; width: 100%; }
     var b = gBody(); b.className = "gv-body gresbody"; b.style.setProperty("--gc", gColor()); gInfo("");
     var box = el("div", "gres");
     var ratio = total ? score / total : Math.min(1, score / 15);
+    if (window.MMX) { b.style.position = "relative"; setTimeout(function () { try { MMX.celebrate(b, ratio >= 0.5); } catch (e) {} }, 350); }
     var stars = ratio >= 0.9 ? 3 : (ratio >= 0.65 ? 2 : (ratio >= 0.3 ? 1 : 0));
     var sr = el("div", "gstars");
     for (var s = 0; s < 3; s++) { var st = el("span", "gstar" + (s < stars ? " on" : ""), "★"); st.style.animationDelay = (0.25 + s * 0.28) + "s"; sr.appendChild(st); }
@@ -7010,7 +7106,7 @@ body { position: fixed; inset: 0; width: 100%; }
   function liveLoadCache() {
     try {
       var o = JSON.parse(localStorage.getItem(LIVE_KEY) || "null");
-      if (o && o.items && o.items.length && Date.now() - o.at < 3 * 86400000) { LIVE.items = o.items; LIVE.at = o.at; LIVE.ok = true; }
+      if (o && o.items && o.items.length && Date.now() - o.at < 14 * 86400000) { LIVE.items = o.items; LIVE.at = o.at; LIVE.ok = true; }
     } catch (e) {}
   }
   function liveRefresh(force) {
@@ -7062,7 +7158,9 @@ body { position: fixed; inset: 0; width: 100%; }
   function artList() {
     var r = dayN() % ARTS.length;
     var st = ARTS.slice(r).concat(ARTS.slice(0, r));
-    return LIVE.ok ? liveMix().concat(st) : st;
+    var base = LIVE.ok ? liveMix().concat(st) : st;
+    try { if (window.MMX) { var have = {}; base.forEach(function (x) { have[x.id] = 1; }); MMX.savedArts().forEach(function (x) { if (x && x.id && !have[x.id] && nlikes[x.id]) base.push(x); }); } } catch (e) {}
+    return base;
   }
   function liveOnly() { return LIVE.ok ? liveMix() : []; }
   function srcName(a) { return a.live ? a.src : SRC[a.s].n[lang]; }
@@ -7135,6 +7233,7 @@ body { position: fixed; inset: 0; width: 100%; }
     lb.addEventListener("click", function () {
       if (nlikes[a.id]) delete nlikes[a.id]; else nlikes[a.id] = 1;
       nlSave();
+      try { if (window.MMX && a.live) MMX.saveArt(a, !!nlikes[a.id]); } catch (e) {}
       lb.setAttribute("aria-pressed", nlikes[a.id] ? "true" : "false");
       lb.firstChild.textContent = nlikes[a.id] ? "😊" : "🙂";
       lb.lastChild.textContent = nlikes[a.id] ? "✓" : "";
@@ -10510,7 +10609,7 @@ body { position: fixed; inset: 0; width: 100%; }
     p.appendChild(el("h2", "stl", L("wallThis")));
     var bx = el("div", "fsws");
     bx.id = "wallPick";
-    [["", "wallDefault"], ["sky", "wSky"], ["sakura", "wSakura"], ["mint", "wMint"], ["sand", "wSand"]].forEach(function (w) {
+    [["", "wallDefault"], ["sky", "wSky"], ["sakura", "wSakura"], ["mint", "wMint"], ["sand", "wSand"], ["hearts", "wHearts"], ["stars", "wStars"], ["night", "wNight"], ["waves", "wWaves"], ["leaves", "wLeaves"], ["dots", "wDots"]].forEach(function (w) {
       var b = el("button", "fsw");
       b.type = "button";
       b.setAttribute("data-cw", w[0]);
@@ -10997,7 +11096,7 @@ body { position: fixed; inset: 0; width: 100%; }
   /* ================= tabs ================= */
   var TABS = ["home", "talk", "shop", "news", "app"];
   var TITLES = { talk: "tTalk", shop: "tShop", news: "tNews", app: "tApp" };
-  var WALLKEY = { sky: "wSky", sakura: "wSakura", mint: "wMint", sand: "wSand", custom: "wCustom" };
+  var WALLKEY = { sky: "wSky", sakura: "wSakura", mint: "wMint", sand: "wSand", hearts: "wHearts", stars: "wStars", night: "wNight", waves: "wWaves", leaves: "wLeaves", dots: "wDots", custom: "wCustom" };
   var LANGNAME = { ja: "日本語", id: "Indonesia", en: "English" };
   var ICON = {
     pin: '<path d="M12 21s-6-5.5-6-10a6 6 0 0112 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
@@ -11324,7 +11423,7 @@ body { position: fixed; inset: 0; width: 100%; }
         var aw = avw(r.c, "md", false);
         if (pf2.pin) aw.appendChild(el("i", "pinb", "📌"));
         b.appendChild(aw);
-      } else if (r.type === "real" || r.type === "rgroup") { var raw = el("span", "avw"); raw.style.position = "relative"; raw.appendChild(rAvatar(r.name.ja, r.rid, r.type === "rgroup")); if (pf2.pin) raw.appendChild(el("i", "pinb", "📌")); b.appendChild(raw); }
+      } else if (r.type === "real" || r.type === "rgroup") { var raw = el("span", "avw"); raw.style.position = "relative"; raw.appendChild(rAvatar(r.name.ja, r.rid, r.type === "rgroup", r.photo)); if (pf2.pin) raw.appendChild(el("i", "pinb", "📌")); b.appendChild(raw); }
       else b.appendChild(el("span", "oa", "M&M"));
       var body = el("div", "tbody");
       tnE.appendChild(el("span", "tnt", r.name[lang]));
@@ -11432,7 +11531,7 @@ body { position: fixed; inset: 0; width: 100%; }
     });
     box.appendChild(g);
     var tabs = el("div", "utabs");
-    [["pick", "appPick"], ["puzzle", T("パズル", "Puzzle", "Puzzle")], ["action", T("アクション", "Aksi", "Action")], ["ja", "appJa"], ["sci", "appSci"], ["music", "appMusic"]].forEach(function (t) {
+    [["pick", "appPick"], ["puzzle", T("パズル", "Puzzle", "Puzzle")], ["action", T("アクション", "Aksi", "Action")], ["ja", "appJa"], ["sci", "appSci"], ["music", "appMusic"], ["story", T("ストーリー", "Cerita", "Story")]].forEach(function (t) {
       var b = el("button", "utab", typeof t[1] === "string" ? L(t[1]) : t[1][lang]);
       b.type = "button";
       b.setAttribute("aria-pressed", appTab === t[0] ? "true" : "false");
@@ -11650,7 +11749,7 @@ body { position: fixed; inset: 0; width: 100%; }
       pr.addEventListener("click", function () { closePanels(); openMyProfile(); });
       m.appendChild(pr);
     }
-    var groups = [[null, [["globe", "lang", L("langLabel"), LANGNAME[lang]], ["image", "look", L("spLook"), L(WALLKEY[wall])], ["chat", "talk", L("spTalk"), ""], ["spark", "ai", L("spAi"), aiAvail ? (aiOn ? L("on") : L("off")) : "—"]]], ["spBackup", [["db", "data", L("setHdData"), ""]]], ["spInfo", [["info", "about", L("spAbout"), ""]]]];
+    var groups = [[null, [["globe", "lang", L("langLabel"), LANGNAME[lang]], ["image", "look", L("spLook"), L(WALLKEY[wall])], ["chat", "talk", L("spTalk"), ""], ["spark", "ai", L("spAi"), aiAvail ? (aiOn ? L("on") : L("off")) : "—"]]], [null, [["image", "mxstudio", "🎨 " + T("キャラスタジオ", "Studio karakter", "Character studio")[lang], ""], ["spark", "mxaudio", "🔊 " + T("サウンド", "Suara & musik", "Sound & music")[lang], ""]]], ["spBackup", [["db", "data", L("setHdData"), ""]]], ["spInfo", [["info", "about", L("spAbout"), ""]]]];
     var any = false;
     groups.forEach(function (gp) {
       var rows = gp[1].filter(function (r) { return !qv || r[2].toLowerCase().indexOf(qv) >= 0; });
@@ -11666,7 +11765,7 @@ body { position: fixed; inset: 0; width: 100%; }
         b.appendChild(el("span", "sl2", r[2]));
         if (r[3]) b.appendChild(el("span", "sv", r[3]));
         b.appendChild(el("i", "chev", "›"));
-        b.addEventListener("click", function () { showSetPage(r[1]); });
+        b.addEventListener("click", function () { if (r[1] === "mxstudio") { MMX.openStudio(); return; } if (r[1] === "mxaudio") { MMX.openAudio(); return; } showSetPage(r[1]); });
         m.appendChild(b);
       });
     });
@@ -12057,6 +12156,9 @@ body { position: fixed; inset: 0; width: 100%; }
   }, 60000);
   /* ---- jembatan ke teman asli (mm-friends.js) ---- */
   window.mmT = function (a, b, c) { return T(a, b, c)[lang]; };
+  window.mmSetPhoto = function (d) { if (typeof d !== "string" || d.length > 60000) return; me.photo = d; try { afterIdentity(); } catch (e) { saveSettings(); } try { showToast(null, "", L("photoSaved")); } catch (e) {} };
+  window.mmSetWall = function (k) { if (!WALLKEY[k]) return; wall = k; saveSettings(); applySettings(); };
+  window.mmMe = function () { return { photo: me.photo || "", cover: me.cimg || "", status: clean(me.status, 40) }; };
   window.mmPref = { get: function (id) { return pref(id); }, set: function (id, k, v) { setPref(id, k, v); refreshLists(); } };
   window.mmKeepAdd = function (text, from) {
     keeps.unshift({ ch: "real", who: "them", fr: clean(from, 24), ts: Date.now(), kind: "text", t: T(clean(text, 500), clean(text, 500), clean(text, 500)) });
@@ -12087,11 +12189,12 @@ body { position: fixed; inset: 0; width: 100%; }
   function realList() { try { return window.mmFriends && window.mmFriends.ready && window.mmFriends.ready() ? window.mmFriends.list() : []; } catch (e) { return []; } }
   function realGroups() { try { return window.mmFriends && window.mmFriends.ready && window.mmFriends.ready() ? window.mmFriends.glist() : []; } catch (e) { return []; } }
   function hueOf(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return "hsl(" + h + ",55%,52%)"; }
-  function rAvatar(name, id, isG) { var a = el("span", "ravatar", isG ? "👥" : (name || "?").slice(0, 1).toUpperCase()); a.style.background = hueOf(id); return a; }
+  function rAvatar(name, id, isG, photo) { var a = el("span", "ravatar", isG ? "👥" : (name || "?").slice(0, 1).toUpperCase()); a.style.background = hueOf(id); if (photo) { a.textContent = ""; var im = new Image(); im.alt = ""; im.src = photo; a.appendChild(im); } return a; }
   function realRow(box, it, isG) {
     var fr = el("button", "frow realrow");
     fr.type = "button";
-    fr.appendChild(rAvatar(it.name, it.id, isG));
+    var ra = rAvatar(it.name, it.id, isG, it.photo); fr.appendChild(ra);
+    if (!isG && it.uid) ra.addEventListener("click", function (e) { e.stopPropagation(); window.mmFriends.openProfile(it.uid); });
     var fb = el("div", "fbody");
     fb.appendChild(el("div", "fn", it.name));
     fb.appendChild(el("div", "fs", it.last || (isG ? it.n + " " + T("人", "anggota", "members")[lang] : T("本物の友だち", "Teman asli", "Real friend")[lang])));

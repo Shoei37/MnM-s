@@ -1,6 +1,6 @@
 /* Service worker M&M's: cache aplikasi agar bisa dibuka offline. Naikkan VER saat rilis baru. */
-var VER = "mm-v40-1";
-var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "firebase-config.js", "mm-backend.js", "mm-sync.js", "mm-qr.js", "mm-friends.js", "pwa.js"];
+var VER = "mm-v53-1";
+var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "firebase-config.js", "mm-backend.js", "mm-sync.js", "mm-qr.js", "mm-friends.js", "mm-extra.js", "pwa.js"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(VER).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VER; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
